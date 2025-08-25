@@ -1,0 +1,35 @@
+
+### VSCode REST Client
+
+@products = http://localhost:8001/api/v1
+@inventory = http://localhost:8002/api/v1
+
+### Create product
+POST {{products}}/products
+Content-Type: application/json
+Accept: application/vnd.api+json
+
+{
+  "name": "Mochila",
+  "description": "Mochila urbana",
+  "price": 39.9,
+  "active": true
+}
+
+### List
+GET {{products}}/products?page_number=1&page_size=5
+Accept: application/vnd.api+json
+
+### Set inventory (replace :id)
+PATCH {{inventory}}/inventories/:id
+Content-Type: application/json
+Accept: application/vnd.api+json
+
+{ "quantity": 15 }
+
+### Purchase
+POST {{inventory}}/inventories/:id/purchase
+Content-Type: application/json
+Accept: application/vnd.api+json
+
+{ "quantity": 2 }
